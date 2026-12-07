@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller Interactivo de Modelado 3D en Blender (Enfoque DUA)</title>
+  <meta name="description" content="Actividad web interactiva y accesible (DUA) sobre modelado 3D en Blender con 3 fases pedagógicas, niveles progresivos y certificación PDF." />
+  <meta property="og:title" content="Taller Interactivo de Modelado 3D en Blender (DUA)" />
+  <meta property="og:description" content="Aprende modelado 3D en Blender desde cero hasta modificadores con enfoque DUA y obtén tu certificado oficial." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Librería jsPDF desde CDN confiable para generación de certificado PDF en el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Barra Superior DUA (Diseño Universal para el Aprendizaje) -->
+  <header class="dua-bar" role="region" aria-label="Herramientas de accesibilidad DUA">
+    <div class="dua-brand">
+      <span class="blender-dot" aria-hidden="true"></span>
+      <strong>Blender 3D · Taller DUA</strong>
+    </div>
+
+    <div class="dua-controls">
+      <div class="dua-group" role="group" aria-label="Tamaño de texto">
+        <button type="button" id="btn-font-dec" class="dua-btn" title="Reducir tamaño de letra">A-</button>
+        <button type="button" id="btn-font-reset" class="dua-btn" title="Tamaño de letra normal">A</button>
+        <button type="button" id="btn-font-inc" class="dua-btn" title="Aumentar tamaño de letra">A+</button>
+      </div>
+
+      <button type="button" id="btn-contrast" class="dua-btn" aria-pressed="false" title="Alternar modo alto contraste">
+        ◐ Alto Contraste
+      </button>
+
+      <button type="button" id="btn-shortcuts" class="dua-btn" aria-pressed="true" title="Mostrar u ocultar ayudas de atajos de teclado">
+        ⌨ Atajos: ON
+      </button>
+
+      <button type="button" id="btn-tts" class="dua-btn dua-btn-accent" title="Leer en voz alta la sección actual">
+        🔊 Escuchar
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de Progreso Global e Insignias -->
+  <section class="progress-wrapper" aria-label="Progreso del taller">
+    <div class="progress-top">
+      <span id="student-badge-display">Estudiante: <strong>Invitado</strong></span>
+      <span id="progress-percent">Progreso: 0%</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+      <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+    </div>
+    <nav class="step-nav" aria-label="Fases del taller">
+      <button type="button" class="step-pill active" data-target="sec-inicio">0. Registro</button>
+      <button type="button" class="step-pill" data-target="sec-fase1" id="nav-fase1" disabled>1. Anticipación</button>
+      <button type="button" class="step-pill" data-target="sec-fase2" id="nav-fase2" disabled>2. Construcción (3 Niveles)</button>
+      <button type="button" class="step-pill" data-target="sec-fase3" id="nav-fase3" disabled>3. Consolidación</button>
+      <button type="button" class="step-pill" data-target="sec-eval" id="nav-eval" disabled>4. Evaluación y Certificado</button>
+    </nav>
+  </section>
+
+  <main id="main-content" class="container">
+    <!-- SECCIÓN 0: REGISTRO -->
+    <section id="sec-inicio" class="card active-section">
+      <div class="hero-header">
+        <span class="tag">Diseño Universal para el Aprendizaje (DUA)</span>
+        <h1>Taller Interactivo de Modelado 3D en Blender</h1>
+        <p class="subtitle">
+          Explora los fundamentos del espacio tridimensional, domina el modelado poligonal en 3 niveles de dificultad y obtén tu certificado oficial de aprobación.
+        </p>
+      </div>
+
+      <div class="dua-info-grid">
+        <div class="info-box">
+          <h3>👁 Representación Múltiple</h3>
+          <p>Apoyos visuales interactivos, códigos de color estándar (XYZ = RGB) y lectura en voz alta integrada en toda la guía.</p>
+        </div>
+        <div class="info-box">
+          <h3>🎮 Acción y Expresión</h3>
+          <p>Interactúa usando el ratón, pantallas táctiles o atajos reales de teclado de Blender en nuestro simulador 3D.</p>
+        </div>
+        <div class="info-box">
+          <h3>🏆 Implicación Progresiva</h3>
+          <p>Avanza a tu propio ritmo por 3 fases pedagógicas con retroalimentación inmediata y verificación de logros.</p>
+        </div>
+      </div>
+
+      <form id="register-form" class="register-box">
+        <label for="student-name"><strong>Ingresa tu Nombre Completo</strong> (aparecerá en tu Certificado PDF):</label>
+        <div class="input-row">
+          <input type="text" id="student-name" name="student-name" placeholder="Ej. María Fernanda López" required minlength="3" />
+          <button type="submit" class="btn btn-primary">Comenzar Taller →</button>
+        </div>
+        <small class="hint-text">Tu progreso se guarda automáticamente en este navegador.</small>
+      </form>
+    </section>
+
+    <!-- SECCIÓN 1: FASE DE ANTICIPACIÓN -->
+    <section id="sec-fase1" class="card hidden-section">
+      <div class="phase-header">
+        <span class="phase-badge">FASE 1 DE 3 · ANTICIPACIÓN</span>
+        <h2>Explorando la Interfaz y el Espacio 3D</h2>
+        <p>Antes de modelar, activemos nuestros conocimientos previos reconociendo las áreas de trabajo de Blender y sus ejes cartesianos.</p>
+      </div>
+
+      <div class="activity-block">
+        <h3>Actividad 1A: Asocia los Ejes Cartesianos con su Color en Blender</h3>
+        <p>En Blender, cada eje espacial tiene un color universal para orientarnos rápidamente:</p>
+        <div class="axis-grid">
+          <div class="axis-card">
+            <span class="axis-label axis-x">Eje X (Ancho / Izquierda-Derecha)</span>
+            <select id="axis-x-select" aria-label="Color del Eje X">
+              <option value="">-- Selecciona color --</option>
+              <option value="rojo">Rojo (Red)</option>
+              <option value="verde">Verde (Green)</option>
+              <option value="azul">Azul (Blue)</option>
+            </select>
+          </div>
+          <div class="axis-card">
+            <span class="axis-label axis-y">Eje Y (Profundidad / Adelante-Atrás)</span>
+            <select id="axis-y-select" aria-label="Color del Eje Y">
+              <option value="">-- Selecciona color --</option>
+              <option value="rojo">Rojo (Red)</option>
+              <option value="verde">Verde (Green)</option>
+              <option value="azul">Azul (Blue)</option>
+            </select>
+          </div>
+          <div class="axis-card">
+            <span class="axis-label axis-z">Eje Z (Altura / Arriba-Abajo)</span>
+            <select id="axis-z-select" aria-label="Color del Eje Z">
+              <option value="">-- Selecciona color --</option>
+              <option value="rojo">Rojo (Red)</option>
+              <option value="verde">Verde (Green)</option>
+              <option value="azul">Azul (Blue)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <h3>Actividad 1B: Reconocimiento de Áreas de la Interfaz</h3>
+        <p>Selecciona la función correcta para cada editor principal de Blender:</p>
+        <div class="ui-match-grid">
+          <div class="match-item">
+            <label for="ui-viewport"><strong>1. 3D Viewport (Vista 3D):</strong></label>
+            <select id="ui-viewport">
+              <option value="">-- Elige su función --</option>
+              <option value="scene">Área principal donde visualizamos, movemos y modelamos los objetos 3D.</option>
+              <option value="tree">Lista jerárquica en forma de árbol con todos los objetos y colecciones de la escena.</option>
+              <option value="props">Panel con pestañas para modificar materiales, modificadores y renderizado.</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <label for="ui-outliner"><strong>2. Outliner (Listador):</strong></label>
+            <select id="ui-outliner">
+              <option value="">-- Elige su función --</option>
+              <option value="scene">Área principal donde visualizamos, movemos y modelamos los objetos 3D.</option>
+              <option value="tree">Lista jerárquica en forma de árbol con todos los objetos y colecciones de la escena.</option>
+              <option value="props">Panel con pestañas para modificar materiales, modificadores y renderizado.</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <label for="ui-properties"><strong>3. Properties (Propiedades):</strong></label>
+            <select id="ui-properties">
+              <option value="">-- Elige su función --</option>
+              <option value="scene">Área principal donde visualizamos, movemos y modelamos los objetos 3D.</option>
+              <option value="tree">Lista jerárquica en forma de árbol con todos los objetos y colecciones de la escena.</option>
+              <option value="props">Panel con pestañas para modificar materiales, modificadores y renderizado.</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="fase1-feedback" class="feedback-box" aria-live="polite"></div>
+
+      <div class="actions-row">
+        <button type="button" id="btn-check-fase1" class="btn btn-primary">Verificar Fase 1</button>
+        <button type="button" id="btn-next-fase1" class="btn btn-success hidden">Continuar a Fase 2: Construcción →</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: FASE DE CONSTRUCCIÓN (3 NIVELES) -->
+    <section id="sec-fase2" class="card hidden-section">
+      <div class="phase-header">
+        <span class="phase-badge">FASE 2 DE 3 · CONSTRUCCIÓN DEL CONOCIMIENTO</span>
+        <h2>Laboratorio Progresivo de Modelado 3D</h2>
+        <p>Supera los 3 niveles de dificultad desbloqueables para dominar las herramientas esenciales de Blender.</p>
+      </div>
+
+      <!-- Selector de Niveles -->
+      <div class="level-tabs" role="tablist">
+        <button type="button" class="level-tab active" data-level="1" id="tab-lvl-1">Nivel 1: Básico</button>
+        <button type="button" class="level-tab" data-level="2" id="tab-lvl-2" disabled>🔒 Nivel 2: Intermedio</button>
+        <button type="button" class="level-tab" data-level="3" id="tab-lvl-3" disabled>🔒 Nivel 3: Avanzado</button>
+      </div>
+
+      <!-- NIVEL 1: BÁSICO -->
+      <div id="level-1-panel" class="level-panel active">
+        <h3>Nivel 1 (Básico): Modos y Transformaciones Fundamentales</h3>
+        <p>
+          En Blender trabajamos principalmente en <strong>Object Mode</strong> (mover objetos enteros) y <strong>Edit Mode</strong> (<kbd class="shortcut-badge">Tab</kbd> para editar su geometría). Las 3 transformaciones básicas son:
+          <strong>Mover</strong> (<kbd class="shortcut-badge">G</kbd>), <strong>Rotar</strong> (<kbd class="shortcut-badge">R</kbd>) y <strong>Escalar</strong> (<kbd class="shortcut-badge">S</kbd>).
+        </p>
+
+        <div class="simulator-box">
+          <div class="sim-mission">
+            <strong>🎯 Misión Práctica:</strong> Cambia a <em>Edit Mode</em>, <strong>escala (S)</strong> el cubo para hacerlo más grande y <strong>rótalo (R)</strong> para completar el reto. (Puedes hacer clic en los botones o presionar las teclas <kbd>Tab</kbd>, <kbd>G</kbd>, <kbd>R</kbd>, <kbd>S</kbd>).
+          </div>
+
+          <div class="sim-workspace">
+            <canvas id="blender-canvas" width="420" height="240" aria-label="Simulador visual de cubo 3D en Blender"></canvas>
+            <div class="sim-controls">
+              <div class="sim-status" id="sim-status-text">Modo actual: <strong>Object Mode</strong> | Escala: 1.0x | Rotación: 0°</div>
+              <div class="sim-buttons">
+                <button type="button" class="btn btn-tool" id="sim-btn-tab">Alternar Edit Mode <span class="shortcut-badge">[Tab]</span></button>
+                <button type="button" class="btn btn-tool" id="sim-btn-grab">Mover (Grab) <span class="shortcut-badge">[G]</span></button>
+                <button type="button" class="btn btn-tool" id="sim-btn-rotate">Rotar (Rotate) <span class="shortcut-badge">[R]</span></button>
+                <button type="button" class="btn btn-tool" id="sim-btn-scale">Escalar (Scale) <span class="shortcut-badge">[S]</span></button>
+                <button type="button" class="btn btn-secondary" id="sim-btn-reset">Reiniciar Cubo</button>
+              </div>
+              <ul class="checklist" id="lvl1-checklist">
+                <li id="chk-edit">⬜ Cambiar a Edit Mode (Tab)</li>
+                <li id="chk-scale">⬜ Escalar la malla (S)</li>
+                <li id="chk-rotate">⬜ Rotar la malla (R)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div id="lvl1-feedback" class="feedback-box" aria-live="polite"></div>
+      </div>
+
+      <!-- NIVEL 2: INTERMEDIO -->
+      <div id="level-2-panel" class="level-panel hidden">
+        <h3>Nivel 2 (Intermedio): Modelado Poligonal (Extruir, Insertar y Biselar)</h3>
+        <p>
+          Dentro de <em>Edit Mode</em> seleccionamos <strong>Vértices</strong> (<kbd class="shortcut-badge">1</kbd>), <strong>Aristas</strong> (<kbd class="shortcut-badge">2</kbd>) o <strong>Caras</strong> (<kbd class="shortcut-badge">3</kbd>).
+          Para dar forma usamos <strong>Inset</strong> (<kbd class="shortcut-badge">I</kbd>), <strong>Extrude</strong> (<kbd class="shortcut-badge">E</kbd>) y <strong>Bevel</strong> (<kbd class="shortcut-badge">Ctrl+B</kbd>).
+        </p>
+
+        <div class="modeling-challenge">
+          <div class="cup-preview" aria-live="polite">
+            <svg id="cup-svg" viewBox="0 0 200 180" width="200" height="180" role="img" aria-label="Vista previa de modelado de copa">
+              <!-- Base cilindro -->
+              <rect x="65" y="70" width="70" height="85" rx="6" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="2" />
+              <ellipse cx="100" cy="70" rx="35" ry="10" fill="#2b2b2b" stroke="#e87d0d" stroke-width="2" />
+              <!-- Paso 1: Inset -->
+              <ellipse id="cup-inset" cx="100" cy="70" rx="25" ry="6" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4" opacity="0" />
+              <!-- Paso 2: Extrude hacia abajo (hueco) -->
+              <path id="cup-extrude" d="M75 70 L75 135 Q100 145 125 135 L125 70" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2" opacity="0" />
+              <!-- Paso 3: Bevel borde -->
+              <ellipse id="cup-bevel" cx="100" cy="70" rx="35" ry="10" fill="none" stroke="#f59e0b" stroke-width="4" opacity="0" />
+            </svg>
+            <p id="cup-stage-label"><strong>Paso actual:</strong> Cilindro sólido inicial (Cara superior seleccionada)</p>
+          </div>
+
+          <div class="cup-steps">
+            <p><strong>Reto:</strong> Construye una taza hueca con borde suave ejecutando las herramientas en el orden correcto:</p>
+            <div class="step-buttons">
+              <button type="button" class="btn btn-tool cup-action" data-step="extrude">Extrude hacia adentro <span class="shortcut-badge">[E]</span></button>
+              <button type="button" class="btn btn-tool cup-action" data-step="inset">Inset Face (crear grosor del borde) <span class="shortcut-badge">[I]</span></button>
+              <button type="button" class="btn btn-tool cup-action" data-step="bevel">Bevel (biselar el borde superior) <span class="shortcut-badge">[Ctrl+B]</span></button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-cup" style="margin-top:0.75rem;">Reiniciar Taza</button>
+          </div>
+        </div>
+        <div id="lvl2-feedback" class="feedback-box" aria-live="polite"></div>
+      </div>
+
+      <!-- NIVEL 3: AVANZADO -->
+      <div id="level-3-panel" class="level-panel hidden">
+        <h3>Nivel 3 (Avanzado): Modificadores No Destructivos y Topología</h3>
+        <p>
+          Los <strong>Modificadores</strong> alteran la geometría de forma no destructiva y se evalúan de <strong>arriba hacia abajo</strong> en la pila (Modifier Stack). Una buena topología prioriza caras de 4 lados (<strong>Quads</strong>) para subdividir limpiamente.
+        </p>
+
+        <div class="modifier-challenge">
+          <p><strong>Reto de Diagnóstico:</strong> Quieres modelar una armadura simétrica con grosor metálico y bordes suavizados. Selecciona el <strong>orden lógico correcto</strong> en la pila de modificadores:</p>
+          <div class="mod-stack-grid">
+            <div class="mod-slot">
+              <label for="mod-1">1° Primer Modificador (Base simétrica):</label>
+              <select id="mod-1">
+                <option value="">-- Seleccionar --</option>
+                <option value="mirror">Mirror (Simetría en eje X)</option>
+                <option value="subsurf">Subdivision Surface (Suavizado)</option>
+                <option value="solidify">Solidify (Dar grosor a la malla)</option>
+              </select>
+            </div>
+            <div class="mod-slot">
+              <label for="mod-2">2° Segundo Modificador (Espesor estructural):</label>
+              <select id="mod-2">
+                <option value="">-- Seleccionar --</option>
+                <option value="mirror">Mirror (Simetría en eje X)</option>
+                <option value="subsurf">Subdivision Surface (Suavizado)</option>
+                <option value="solidify">Solidify (Dar grosor a la malla)</option>
+              </select>
+            </div>
+            <div class="mod-slot">
+              <label for="mod-3">3° Tercer Modificador (Acabado orgánico final):</label>
+              <select id="mod-3">
+                <option value="">-- Seleccionar --</option>
+                <option value="mirror">Mirror (Simetría en eje X)</option>
+                <option value="subsurf">Subdivision Surface (Suavizado)</option>
+                <option value="solidify">Solidify (Dar grosor a la malla)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="btn-check-lvl3" class="btn btn-primary" style="margin-top:1rem;">Validar Pila de Modificadores</button>
+        </div>
+
+        <div id="lvl3-feedback" class="feedback-box" aria-live="polite"></div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="btn-next-fase2" class="btn btn-success hidden">Continuar a Fase 3: Consolidación →</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: FASE DE CONSOLIDACIÓN -->
+    <section id="sec-fase3" class="card hidden-section">
+      <div class="phase-header">
+        <span class="phase-badge">FASE 3 DE 3 · CONSOLIDACIÓN</span>
+        <h2>Estudio de Caso: Flujo de Trabajo Profesional</h2>
+        <p>Aplica todo lo aprendido tomando las decisiones técnicas correctas para producir un modelo 3D listo para producción.</p>
+      </div>
+
+      <div class="case-box">
+        <p><strong>Escenario:</strong> Debes modelar un <em>escudo medieval estilizado</em> simétrico con remaches y bordes biselados.</p>
+
+        <div class="case-question">
+          <label for="case-q1"><strong>Decisión 1 (Blocking inicial):</strong> ¿Cómo conviene iniciar el modelo para ahorrar tiempo y mantener simetría exacta?</label>
+          <select id="case-q1">
+            <option value="">-- Elige una estrategia --</option>
+            <option value="mirror_half">Modelar solo la mitad derecha de una primitiva y activar el modificador Mirror con Clipping.</option>
+            <option value="sculpt_high">Subdividir un cubo 8 veces desde el primer segundo y mover vértices uno por uno.</option>
+          </select>
+        </div>
+
+        <div class="case-question">
+          <label for="case-q2"><strong>Decisión 2 (Topología limpia):</strong> Al agregar detalles en el centro del escudo, notas un polígono de 7 lados (N-gon) que causa artefactos al suavizar. ¿Qué debes hacer?</label>
+          <select id="case-q2">
+            <option value="">-- Elige una solución --</option>
+            <option value="quads">Conectar vértices con Knife (K) o Join (J) para convertir la zona en Quads (4 lados).</option>
+            <option value="ignore">Aplicar más Subdivision Surface encima del N-gon para ocultarlo.</option>
+          </select>
+        </div>
+
+        <div class="case-question">
+          <label for="case-q3"><strong>Decisión 3 (Escala y Transformaciones):</strong> Antes de exportar o aplicar Bevel, notas que el bisel sale estirado porque escalaste el objeto en Object Mode. ¿Cómo lo corriges?</label>
+          <select id="case-q3">
+            <option value="">-- Elige el comando correcto --</option>
+            <option value="apply_scale">Aplicar la escala con Ctrl + A → Scale para restablecerla a (1, 1, 1).</option>
+            <option value="delete_cube">Borrar el escudo y volver a empezar desde cero.</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="fase3-feedback" class="feedback-box" aria-live="polite"></div>
+
+      <div class="actions-row">
+        <button type="button" id="btn-check-fase3" class="btn btn-primary">Validar Estudio de Caso</button>
+        <button type="button" id="btn-next-fase3" class="btn btn-success hidden">Ir a la Evaluación Final →</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: EVALUACIÓN FINAL Y CERTIFICADO PDF -->
+    <section id="sec-eval" class="card hidden-section">
+      <div class="phase-header">
+        <span class="phase-badge">EVALUACIÓN SUMATIVA · CERTIFICACIÓN</span>
+        <h2>Prueba Final de Conocimientos</h2>
+        <p>Responde las 10 preguntas técnicas. Necesitas una calificación mínima de <strong>7.0 / 10</strong> para generar tu Certificado Oficial en PDF.</p>
+      </div>
+
+      <form id="quiz-form" class="quiz-container"></form>
+
+      <div id="quiz-result-box" class="result-panel hidden" aria-live="polite"></div>
+
+      <div class="actions-row">
+        <button type="button" id="btn-submit-quiz" class="btn btn-primary">Calificar Evaluación</button>
+        <button type="button" id="btn-retry-quiz" class="btn btn-secondary hidden">Reintentar Prueba</button>
+        <button type="button" id="btn-download-pdf" class="btn btn-success hidden">📄 Descargar Certificado Oficial (PDF)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Taller Interactivo de Modelado 3D en Blender · Enfoque DUA · Docente: <strong>Ing. Paul Zavala</strong></p>
+  </footer>
+</body>
+</html>
